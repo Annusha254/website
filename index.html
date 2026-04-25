@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Anuradha Sharma | Life Sciences & Biotechnology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ec;
+      --accent: #c8f000;
+      --accent2: #00e5c8;
+      --mid: #141414;
+      --border: rgba(245,242,236,0.1);
+      --muted: rgba(245,242,236,0.45);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace; font-size: 0.75rem;
+      letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.8rem;
+      letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 9rem 4rem 5rem; position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.25em; color: var(--accent); text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 32px; height: 1px; background: var(--accent);
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 5vw, 5.8rem);
+      font-weight: 900; line-height: 0.95; letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .hero-name .hl { color: var(--accent); font-style: italic; }
+    .hero-role {
+      font-size: 0.95rem; color: var(--muted); font-weight: 400;
+      border-left: 2px solid var(--accent2); padding-left: 1rem;
+      margin-bottom: 2.5rem; line-height: 2;
+    }
+    .hero-desc {
+      font-size: 1rem; color: rgba(245,242,236,0.58); max-width: 440px;
+      margin-bottom: 3rem; line-height: 1.9;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.9rem 2.2rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.22s; font-family: 'DM Sans', sans-serif; display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: var(--black); border: 2px solid var(--accent); }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--white); border: 2px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--white); }
+
+    .hero-right {
+      position: relative; display: flex; align-items: center;
+      justify-content: center; overflow: hidden;
+      border-left: 1px solid var(--border);
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .hero-emblem {
+      position: relative; z-index: 2;
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 1px solid var(--accent);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      background: radial-gradient(circle at 40% 40%, #1c2a08, #080e14);
+      box-shadow: 0 0 60px rgba(200,240,0,0.1), 0 0 120px rgba(0,229,200,0.06);
+    }
+    .hero-emblem-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+    .hero-emblem-text {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase;
+    }
+    .hero-emblem-accent {
+      font-family: 'DM Mono', monospace; font-size: 0.58rem;
+      letter-spacing: 0.16em; color: var(--accent);
+      text-transform: uppercase; margin-top: 0.4rem;
+    }
+    .orbit {
+      position: absolute; border-radius: 50%;
+      border: 1px dashed rgba(200,240,0,0.15);
+      animation: spin 20s linear infinite;
+    }
+    .orbit-1 { width: 380px; height: 380px; }
+    .orbit-2 { width: 470px; height: 470px; animation-duration: 35s; animation-direction: reverse; border-color: rgba(0,229,200,0.1); }
+    .orbit-dot {
+      position: absolute; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); top: -3.5px; left: 50%; transform: translateX(-50%);
+    }
+    .orbit-dot-2 { background: var(--accent2); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* SOCIAL STRIP */
+    .social-strip {
+      background: var(--mid); border-bottom: 1px solid var(--border);
+      padding: 1rem 4rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .strip-label {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase;
+      margin-right: 0.5rem;
+    }
+    .slink {
+      display: flex; align-items: center; gap: 0.55rem;
+      text-decoration: none; color: var(--white); font-size: 0.83rem;
+      font-weight: 500; padding: 0.45rem 1.1rem;
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .slink:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* SECTIONS */
+    section { border-bottom: 1px solid var(--border); }
+    .sec-inner { padding: 6rem 4rem; }
+    .alt-bg { background: var(--mid); }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem;
+    }
+    .sec-num {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.15em; color: var(--accent);
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.1;
+    }
+    .sec-rule { flex: 1; height: 1px; background: var(--border); max-width: 260px; }
+
+    /* ABOUT */
+    .about-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+    .about-p { color: rgba(245,242,236,0.68); margin-bottom: 1.3rem; font-size: 0.98rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 2rem; }
+    .tag {
+      font-family: 'DM Mono', monospace; font-size: 0.67rem;
+      letter-spacing: 0.1em; padding: 0.35rem 0.85rem;
+      border: 1px solid var(--accent2); color: var(--accent2); text-transform: uppercase;
+    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .stat-box {
+      border: 1px solid var(--border); padding: 1.6rem 1.4rem;
+      background: var(--black); position: relative; overflow: hidden;
+    }
+    .stat-box::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%; background: var(--accent);
+    }
+    .stat-n {
+      font-family: 'Playfair Display', serif; font-size: 2.4rem;
+      font-weight: 900; color: var(--accent); line-height: 1;
+    }
+    .stat-l { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
+
+    /* RESEARCH */
+    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .res-card {
+      border: 1px solid var(--border); padding: 2rem; background: var(--black);
+      position: relative; transition: border-color 0.25s, transform 0.25s;
+    }
+    .res-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+    .res-badge {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase;
+    }
+    .res-icon { font-size: 1.8rem; margin-bottom: 1.1rem; }
+    .res-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      font-weight: 700; margin-bottom: 0.8rem; line-height: 1.35;
+    }
+    .res-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.75; }
+
+    /* PUBLICATIONS */
+    .pub-list { display: flex; flex-direction: column; gap: 1rem; }
+    .pub-item {
+      border: 1px solid var(--border); padding: 1.8rem 2rem;
+      background: var(--mid); display: grid;
+      grid-template-columns: 48px 1fr auto; gap: 1.5rem;
+      align-items: start; transition: border-color 0.2s;
+    }
+    .pub-item:hover { border-color: var(--accent2); }
+    .pub-yr {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      color: var(--accent); letter-spacing: 0.12em;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      padding-top: 0.2rem;
+    }
+    .pub-h { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; line-height: 1.4; }
+    .pub-authors { font-size: 0.78rem; color: rgba(245,242,236,0.48); margin-bottom: 0.2rem; }
+    .pub-journal { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+    .pub-badge {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.08em; padding: 0.28rem 0.65rem;
+      text-transform: uppercase; white-space: nowrap; align-self: start;
+    }
+    .jbadge { border: 1px solid var(--accent); color: var(--accent); }
+    .cbadge { border: 1px solid var(--accent2); color: var(--accent2); }
+    .pub-footer { text-align: center; margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; }
+
+    /* TEACHING */
+    .teach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .course-card {
+      border: 1px solid var(--border); background: var(--black);
+      padding: 1.8rem; transition: border-color 0.2s;
+    }
+    .course-card:hover { border-color: var(--accent); }
+    .course-code {
+      font-family: 'DM Mono', monospace; font-size: 0.66rem;
+      letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .course-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .course-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+    .level-tag {
+      display: inline-block; margin-top: 1.1rem;
+      font-family: 'DM Mono', monospace; font-size: 0.64rem;
+      letter-spacing: 0.1em; padding: 0.25rem 0.65rem;
+      border: 1px solid var(--accent2); color: var(--accent2); text-transform: uppercase;
+    }
+
+    /* CONTACT */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact-head {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 900;
+      line-height: 1.1; margin-bottom: 1.4rem;
+    }
+    .contact-head em { color: var(--accent); font-style: italic; }
+    .contact-sub { color: var(--muted); font-size: 0.93rem; margin-bottom: 2rem; }
+    .cinfo-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .cinfo-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.9rem 1.2rem; border: 1px solid var(--border); background: var(--black);
+    }
+    .cinfo-icon { font-size: 1.1rem; min-width: 28px; }
+    .cinfo-text { font-size: 0.86rem; color: rgba(245,242,236,0.7); }
+    .plinks { display: flex; flex-direction: column; gap: 0.9rem; }
+    .plink {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.3rem 1.5rem; border: 1px solid var(--border);
+      text-decoration: none; color: var(--white);
+      transition: all 0.22s; background: var(--black);
+    }
+    .plink:hover { border-color: var(--accent); background: rgba(200,240,0,0.04); }
+    .plink-icon {
+      width: 40px; height: 40px; display: flex; align-items: center;
+      justify-content: center; background: var(--border); font-size: 1rem; flex-shrink: 0;
+    }
+    .plink-name { font-weight: 600; font-size: 0.88rem; }
+    .plink-desc { font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
+    .plink-arr { margin-left: auto; color: var(--accent); font-size: 1.1rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--mid); border-top: 1px solid var(--border);
+      padding: 1.8rem 4rem; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+    footer .fa { color: var(--accent); }
+
+    /* REVEAL */
+    .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .rv.on { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 7rem 1.5rem 4rem; }
+      .sec-inner { padding: 4rem 1.5rem; }
+      .about-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .res-grid, .teach-grid { grid-template-columns: 1fr; }
+      .social-strip { padding: 1rem 1.5rem; }
+      footer { padding: 1.5rem; }
+      .pub-item { grid-template-columns: 1fr; }
+      .pub-yr { writing-mode: horizontal-tb; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dr. A. Sharma</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Life Sciences &amp; Biotechnology</div>
+    <h1 class="hero-name">Dr. Anuradha<br><span class="hl">Sharma</span></h1>
+    <p class="hero-role">
+      Associate Professor &nbsp;·&nbsp; Biotechnology<br>
+      Researcher &nbsp;·&nbsp; Academician
+    </p>
+    <p class="hero-desc">
+      Advancing the frontiers of life sciences through rigorous research, innovative teaching, and interdisciplinary collaboration—bridging molecular science with real-world impact.
+    </p>
+    <div class="hero-cta">
+      <a href="#publications" class="btn btn-primary">View Publications</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="grid-bg"></div>
+    <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+    <div class="orbit orbit-2"><div class="orbit-dot orbit-dot-2"></div></div>
+    <div class="hero-emblem">
+      <div class="hero-emblem-icon">🔬</div>
+      <div class="hero-emblem-text">Biotechnology</div>
+      <div class="hero-emblem-accent">Life Sciences Research</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL STRIP -->
+<div class="social-strip">
+  <span class="strip-label">Find me on</span>
+  <a href="https://www.linkedin.com/in/dr-anuradha-sharma-28545996/" target="_blank" rel="noopener" class="slink">
+    <span>💼</span> LinkedIn
+  </a>
+  <a href="https://www.scopus.com/authid/detail.uri?authorId=58494222600" target="_blank" rel="noopener" class="slink">
+    <span>📊</span> Scopus
+  </a>
+  <a href="https://www.researchgate.net/profile/Anuradha-Sharma-3?ev=hdr_xprf" target="_blank" rel="noopener" class="slink">
+    <span>🔗</span> ResearchGate
+  </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-inner">
+    <div class="sec-head rv">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-wrap">
+      <div class="rv">
+        <p class="about-p">Dr. Anuradha Sharma is a dedicated academician and researcher specialising in Life Sciences and Biotechnology. With a strong foundation spanning molecular biology, biochemistry, and applied biotechnology, she has made significant contributions to both scientific research and higher education.</p>
+        <p class="about-p">Her work bridges multiple domains of modern biotechnology—from genetics and microbial applications to environmental and pharmaceutical biotechnology—with a focus on translating laboratory discoveries into societal impact.</p>
+        <p class="about-p">Dr. Sharma actively engages with the global research community through peer-reviewed publications, international conference participation, and collaborative research partnerships across institutions.</p>
+        <div class="tags">
+          <span class="tag">Molecular Biology</span>
+          <span class="tag">Microbiology</span>
+          <span class="tag">Biochemistry</span>
+          <span class="tag">Genetic Engineering</span>
+          <span class="tag">Bioinformatics</span>
+          <span class="tag">Environmental Biotech</span>
+          <span class="tag">Pharmaceutical Biotech</span>
+        </div>
+      </div>
+      <div class="stats-grid rv" style="transition-delay:0.12s">
+        <div class="stat-box">
+          <div class="stat-n">15+</div>
+          <div class="stat-l">Years of Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n">40+</div>
+          <div class="stat-l">Publications</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n">500+</div>
+          <div class="stat-l">Citations</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n">10+</div>
+          <div class="stat-l">Research Projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="alt-bg">
+  <div class="sec-inner">
+    <div class="sec-head rv">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Research</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="res-grid">
+      <div class="res-card rv">
+        <div class="res-badge">Active</div>
+        <div class="res-icon">🧬</div>
+        <h3>Molecular Genetics &amp; Genomics</h3>
+        <p>Investigating gene expression, regulatory mechanisms, and genomic variations in model organisms with applications in disease understanding and applied biotechnology.</p>
+      </div>
+      <div class="res-card rv" style="transition-delay:0.08s">
+        <div class="res-badge">Active</div>
+        <div class="res-icon">🦠</div>
+        <h3>Microbial Biotechnology</h3>
+        <p>Exploring microbial diversity, metabolic engineering, and applications of microorganisms in industrial processes, bioremediation, and pharmaceutical synthesis.</p>
+      </div>
+      <div class="res-card rv" style="transition-delay:0.16s">
+        <div class="res-badge">Active</div>
+        <div class="res-icon">🌿</div>
+        <h3>Environmental Biotechnology</h3>
+        <p>Developing sustainable biotechnological solutions for environmental challenges including bioremediation of heavy metal pollutants and bio-based waste treatment systems.</p>
+      </div>
+      <div class="res-card rv" style="transition-delay:0.08s">
+        <div class="res-icon">💊</div>
+        <h3>Pharmaceutical Biotechnology</h3>
+        <p>Research at the interface of molecular biology and pharmacology — focusing on bioactive compound discovery and development of biological therapeutics.</p>
+      </div>
+      <div class="res-card rv" style="transition-delay:0.16s">
+        <div class="res-icon">🖥️</div>
+        <h3>Bioinformatics &amp; Computational Biology</h3>
+        <p>Application of computational tools for sequence analysis, protein structure prediction, phylogenetics, and large-scale biological data mining.</p>
+      </div>
+      <div class="res-card rv" style="transition-delay:0.24s">
+        <div class="res-icon">🔭</div>
+        <h3>Interdisciplinary Collaboration</h3>
+        <p>Fostering cross-disciplinary research partnerships bridging biology, chemistry, data science, and medicine to address complex biological challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="sec-inner">
+    <div class="sec-head rv">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Publications</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="pub-list">
+      <div class="pub-item rv">
+        <div class="pub-yr">2024</div>
+        <div>
+          <div class="pub-h">Advances in Microbial Genomics and Its Applications in Biotechnology</div>
+          <div class="pub-authors">Sharma, A. et al.</div>
+          <div class="pub-journal">Journal of Biotechnology and Applied Biochemistry</div>
+        </div>
+        <span class="pub-badge jbadge">Journal</span>
+      </div>
+      <div class="pub-item rv">
+        <div class="pub-yr">2023</div>
+        <div>
+          <div class="pub-h">Bioremediation Strategies for Heavy Metal Contamination: A Molecular Perspective</div>
+          <div class="pub-authors">Sharma, A., Kumar, R. et al.</div>
+          <div class="pub-journal">Environmental Science &amp; Biotechnology</div>
+        </div>
+        <span class="pub-badge jbadge">Journal</span>
+      </div>
+      <div class="pub-item rv">
+        <div class="pub-yr">2023</div>
+        <div>
+          <div class="pub-h">Computational Approaches in Drug Target Identification from Microbial Proteomes</div>
+          <div class="pub-authors">Sharma, A. et al.</div>
+          <div class="pub-journal">International Conference on Computational Biology, 2023</div>
+        </div>
+        <span class="pub-badge cbadge">Conference</span>
+      </div>
+      <div class="pub-item rv">
+        <div class="pub-yr">2022</div>
+        <div>
+          <div class="pub-h">Gene Expression Regulation Under Abiotic Stress Conditions in Plant Systems</div>
+          <div class="pub-authors">Sharma, A., Singh, P. et al.</div>
+          <div class="pub-journal">Plant Molecular Biology Reports</div>
+        </div>
+        <span class="pub-badge jbadge">Journal</span>
+      </div>
+      <div class="pub-item rv">
+        <div class="pub-yr">2021</div>
+        <div>
+          <div class="pub-h">Metabolic Engineering of Microbial Cell Factories for Industrial Enzyme Production</div>
+          <div class="pub-authors">Sharma, A. et al.</div>
+          <div class="pub-journal">Bioresource Technology Reports</div>
+        </div>
+        <span class="pub-badge jbadge">Journal</span>
+      </div>
+      <div class="pub-item rv">
+        <div class="pub-yr">2020</div>
+        <div>
+          <div class="pub-h">CRISPR-Cas9 Mediated Genome Editing in Prokaryotic Systems: Current Status and Future Prospects</div>
+          <div class="pub-authors">Sharma, A. et al.</div>
+          <div class="pub-journal">Biotechnology Advances</div>
+        </div>
+        <span class="pub-badge jbadge">Journal</span>
+      </div>
+    </div>
+    <div class="pub-footer rv">
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58494222600" target="_blank" rel="noopener" class="btn btn-ghost">View All on Scopus →</a>
+      <a href="https://www.researchgate.net/profile/Anuradha-Sharma-3?ev=hdr_xprf" target="_blank" rel="noopener" class="btn btn-ghost">View on ResearchGate →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching" class="alt-bg">
+  <div class="sec-inner">
+    <div class="sec-head rv">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Teaching</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="teach-grid">
+      <div class="course-card rv">
+        <div class="course-code">BT-401</div>
+        <h3>Molecular Biology</h3>
+        <p>Core principles of DNA replication, transcription, translation, and gene regulation; modern techniques including PCR and recombinant DNA technology.</p>
+        <span class="level-tag">Undergraduate</span>
+      </div>
+      <div class="course-card rv" style="transition-delay:0.08s">
+        <div class="course-code">BT-501</div>
+        <h3>Genetic Engineering</h3>
+        <p>Advanced gene cloning, expression systems, CRISPR-Cas9, and real-world applications in medicine and agriculture with lab-based training.</p>
+        <span class="level-tag">Postgraduate</span>
+      </div>
+      <div class="course-card rv" style="transition-delay:0.16s">
+        <div class="course-code">BT-302</div>
+        <h3>Microbiology &amp; Fermentation Technology</h3>
+        <p>Microbial physiology, industrial fermentation, bioreactor design, and downstream processing in pharmaceutical and industrial contexts.</p>
+        <span class="level-tag">Undergraduate</span>
+      </div>
+      <div class="course-card rv" style="transition-delay:0.08s">
+        <div class="course-code">BT-601</div>
+        <h3>Bioinformatics</h3>
+        <p>Computational methods for biological data analysis — sequence alignment, protein structure prediction, database mining, and systems biology.</p>
+        <span class="level-tag">Postgraduate</span>
+      </div>
+      <div class="course-card rv" style="transition-delay:0.16s">
+        <div class="course-code">BT-201</div>
+        <h3>Biochemistry</h3>
+        <p>Structure and function of biomolecules, enzyme kinetics, metabolic pathways, and their regulation in living systems.</p>
+        <span class="level-tag">Undergraduate</span>
+      </div>
+      <div class="course-card rv" style="transition-delay:0.24s">
+        <div class="course-code">BT-702</div>
+        <h3>Research Methodology &amp; Biostatistics</h3>
+        <p>Experimental design, statistical analysis, scientific writing, and research ethics — essential skills for postgraduate researchers.</p>
+        <span class="level-tag">Postgraduate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-inner">
+    <div class="contact-wrap">
+      <div class="rv">
+        <div class="sec-num" style="margin-bottom:1rem">05</div>
+        <h2 class="contact-head">Let's <em>Connect</em></h2>
+        <p class="contact-sub">Open to research collaborations, academic partnerships, student mentorship, and speaking invitations. Feel free to reach out through any of the profiles below.</p>
+        <div class="cinfo-list">
+          <div class="cinfo-item">
+            <span class="cinfo-icon">🏛️</span>
+            <span class="cinfo-text">Department of Biotechnology &amp; Life Sciences</span>
+          </div>
+          <div class="cinfo-item">
+            <span class="cinfo-icon">📍</span>
+            <span class="cinfo-text">India</span>
+          </div>
+          <div class="cinfo-item">
+            <span class="cinfo-icon">🤝</span>
+            <span class="cinfo-text">Open to collaborations &amp; academic inquiries</span>
+          </div>
+          <div class="cinfo-item">
+            <span class="cinfo-icon">🎓</span>
+            <span class="cinfo-text">PhD &amp; Postgraduate student mentorship available</span>
+          </div>
+        </div>
+      </div>
+      <div class="plinks rv" style="transition-delay:0.12s">
+        <a href="https://www.linkedin.com/in/dr-anuradha-sharma-28545996/" target="_blank" rel="noopener" class="plink">
+          <div class="plink-icon">💼</div>
+          <div>
+            <div class="plink-name">LinkedIn Profile</div>
+            <div class="plink-desc">Professional network &amp; latest updates</div>
+          </div>
+          <span class="plink-arr">→</span>
+        </a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=58494222600" target="_blank" rel="noopener" class="plink">
+          <div class="plink-icon">📊</div>
+          <div>
+            <div class="plink-name">Scopus Profile</div>
+            <div class="plink-desc">Peer-reviewed publications &amp; citation metrics</div>
+          </div>
+          <span class="plink-arr">→</span>
+        </a>
+        <a href="https://www.researchgate.net/profile/Anuradha-Sharma-3?ev=hdr_xprf" target="_blank" rel="noopener" class="plink">
+          <div class="plink-icon">🔗</div>
+          <div>
+            <div class="plink-name">ResearchGate Profile</div>
+            <div class="plink-desc">Research papers, projects &amp; collaborations</div>
+          </div>
+          <span class="plink-arr">→</span>
+        </a>
+        <div class="plink" style="opacity:0.55; cursor:default;">
+          <div class="plink-icon">✉️</div>
+          <div>
+            <div class="plink-name">Email Inquiry</div>
+            <div class="plink-desc">Connect via LinkedIn for direct correspondence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span class="fa">Dr. Anuradha Sharma</span> &nbsp;·&nbsp; Life Sciences &amp; Biotechnology</p>
+  <p>Hosted on <span class="fa">GitHub Pages</span> &nbsp;·&nbsp; Academic Portfolio</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.rv');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => obs.observe(el));
+
+  // Nav active state
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    links.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : ''; });
+  });
+</script>
+</body>
+</html>
